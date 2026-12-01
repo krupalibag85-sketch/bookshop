@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Find your next favorite read at Papertrail, a thoughtfully curated online bookshop."
+    />
+    <title>Papertrail — A little more well-read</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="Papertrail home">
+        <span class="brand-mark" aria-hidden="true">p.</span>
+        <span>papertrail</span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="#shop">Shop books</a>
+        <a class="nav-link" href="#about">Our story</a>
+      </nav>
+      <a class="header-cart" href="#cart" aria-label="Go to your shopping bag">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M5 8h14l1 12H4L5 8Z" />
+          <path d="M9 9V6a3 3 0 0 1 6 0v3" />
+        </svg>
+        <span>Bag</span>
+        <span class="cart-count" id="cart-count">0</span>
+      </a>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> YOUR NEXT CHAPTER STARTS HERE</span>
+          <h1 id="hero-title">A little more<br />well-<em>read.</em></h1>
+          <p>Good books. Great company. Find the story you didn’t know you needed.</p>
+          <a class="hero-link" href="#shop">Explore the collection <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="hero-orbit orbit-one"></div>
+          <div class="hero-orbit orbit-two"></div>
+          <div class="hero-sticker">STORIES<br />TO STAY<br />AWHILE</div>
+          <div class="hero-book">
+            <div class="hero-book-cover">
+              <span class="cover-sun"></span>
+              <span class="cover-small">A PAPERTRAIL PICK</span>
+              <span class="cover-title">The art<br />of slowing<br />down</span>
+              <span class="cover-author">A GOOD PLACE TO BEGIN</span>
+            </div>
+          </div>
+          <span class="hero-sparkle sparkle-one">✳</span>
+          <span class="hero-sparkle sparkle-two">✳</span>
+        </div>
+        <div class="hero-note"><span>✳</span> Curated with care, delivered with love</div>
+      </section>
+
+      <section class="shop-section" id="shop" aria-labelledby="shop-title">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow section-eyebrow">THE GOOD STUFF</span>
+            <h2 id="shop-title">Find your next <em>favorite.</em></h2>
+          </div>
+          <label class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="10.8" cy="10.8" r="6.8" />
+              <path d="m16 16 4 4" />
+            </svg>
+            <span class="visually-hidden">Search books or authors</span>
+            <input id="search-input" type="search" placeholder="Search books, authors..." />
+            <kbd>/</kbd>
+          </label>
+        </div>
+
+        <div class="shop-layout">
+          <div class="catalog">
+            <div class="category-list" id="category-list" aria-label="Book categories">
+              <button class="category-chip active" type="button" data-category="All">All books <span>08</span></button>
+              <button class="category-chip" type="button" data-category="Fiction">Fiction</button>
+              <button class="category-chip" type="button" data-category="Non-fiction">Non-fiction</button>
+              <button class="category-chip" type="button" data-category="Self-growth">Self-growth</button>
+              <button class="category-chip" type="button" data-category="Poetry">Poetry</button>
+            </div>
+            <div class="result-line">
+              <p><strong id="result-count">8 books</strong> worth getting lost in</p>
+              <span class="sort-note">Thoughtfully picked <span aria-hidden="true">✳</span></span>
+            </div>
+            <div class="book-grid" id="book-grid" aria-live="polite"></div>
+            <p class="empty-results" id="empty-results" hidden>No books found. Try another search or category.</p>
+          </div>
+
+          <aside class="cart-panel" id="cart" aria-labelledby="cart-title">
+            <div class="cart-heading">
+              <div>
+                <span class="eyebrow section-eyebrow">YOUR GOOD TASTE</span>
+                <h2 id="cart-title">Your bag <span id="bag-item-count">(0)</span></h2>
+              </div>
+              <span class="cart-icon" aria-hidden="true">↗</span>
+            </div>
+            <div class="cart-items" id="cart-items" aria-live="polite">
+              <div class="cart-empty">
+                <span class="empty-bag" aria-hidden="true">✳</span>
+                <p>Your next favorite is waiting.</p>
+                <span>Add a book and it’ll show up here.</span>
+              </div>
+            </div>
+            <div class="cart-summary">
+              <div class="subtotal-row"><span>Subtotal</span><strong id="cart-total">₹0</strong></div>
+              <p class="shipping-note"><span aria-hidden="true">✳</span> Shipping calculated at checkout</p>
+              <button class="checkout-button" id="checkout-button" type="button" disabled>
+                Continue to checkout <span aria-hidden="true">↗</span>
+              </button>
+              <p class="checkout-message" id="checkout-message" role="status"></p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="about-strip" id="about">
+        <span class="about-star" aria-hidden="true">✳</span>
+        <p>For the curious, the daydreamers, and the <em>one-more-chapter</em> people.</p>
+        <a href="#shop">That’s us <span aria-hidden="true">↗</span></a>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand footer-brand" href="#"><span class="brand-mark" aria-hidden="true">p.</span><span>papertrail</span></a>
+      <p>Made for the love of a good story. <span>© 2025 Papertrail Books</span></p>
+      <a href="#shop">Back to the books ↑</a>
+    </footer>
+  </body>
+</html>
